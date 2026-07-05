@@ -1089,3 +1089,4 @@ dropdown.classList.remove("active");
 });
 
 })
+window.allStylesSafe = allStylesSafe;

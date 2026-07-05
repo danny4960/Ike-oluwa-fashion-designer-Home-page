@@ -79,7 +79,7 @@ document.getElementById("shopGrid");
 
 function renderShop(items){
 
-shopGrid.innerHTML = "";
+shopGrid.innerHTML="";
 
 items.forEach(style=>{
 
@@ -87,20 +87,39 @@ shopGrid.innerHTML += `
 
 <div class="shop-card">
 
-<img src="${style.image}">
+<img src="${style.image}" alt="${style.name}">
+
+<div class="shop-info">
 
 <h3>${style.name}</h3>
 
-<p>
-₦${style.price.toLocaleString()}
+<p class="shop-category">
+${style.category}
 </p>
 
-<button
-onclick="viewStyle('${style.id}')">
+<p class="shop-price">
+
+₦${style.price.toLocaleString()}
+
+</p>
+
+<div class="shop-buttons">
+
+<button onclick="viewStyle('${style.id}')">
 
 View Style
 
 </button>
+
+<button onclick="addToCart('${style.id}')">
+
+Add To Cart
+
+</button>
+
+</div>
+
+</div>
 
 </div>
 

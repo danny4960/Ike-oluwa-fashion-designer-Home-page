@@ -3952,5 +3952,193 @@ section, .section, main, .container {
                                                                                                                                                                                                                           box-shadow: 0px 3px 10px rgba(0,0,0,0.08) !important;
                                                                                                                                                                                                                             }
                                                                                                                                                                                                                           } 
+/* ==========================
+   LOGIN PAGE MOBILE FIX
+=========================== */
 
-  
+.auth-container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+    position:relative;
+    z-index:100;
+}
+
+.auth-box{
+    width:100%;
+    max-width:420px;
+    background:#111;
+    padding:30px;
+    border-radius:12px;
+    position:relative;
+    z-index:101;
+}
+
+.auth-box input{
+    width:100%;
+    height:50px;
+    padding:0 15px;
+    margin:15px 0;
+    border:1px solid #555;
+    border-radius:8px;
+    font-size:16px;
+    background:#fff;
+    color:#000;
+    box-sizing:border-box;
+
+    position:relative;
+    z-index:99999;
+    pointer-events:auto;
+}
+
+.password-wrap{
+    position:relative;
+    width:100%;
+}
+
+.password-wrap input{
+    padding-right:45px;
+}
+
+.password-toggle{
+    position:absolute;
+    right:15px;
+    top:50%;
+    transform:translateY(-50%);
+    cursor:pointer;
+    z-index:999999;
+}
+
+#loginBtn{
+    width:100%;
+    height:50px;
+    border:none;
+    border-radius:8px;
+    background:gold;
+    color:#000;
+    font-size:16px;
+    cursor:pointer;
+    position:relative;
+    z-index:99999;
+}
+
+@media (max-width:768px){
+
+    .auth-container,
+    .auth-box,
+    .password-wrap{
+        pointer-events:auto !important;
+        overflow:visible !important;
+    }
+
+    .auth-box input,
+    #loginBtn{
+        pointer-events:auto !important;
+        position:relative !important;
+        z-index:999999 !important;
+    }
+}
+.shop-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(280px,1fr));
+
+gap:30px;
+
+padding:40px;
+
+}
+
+.shop-card{
+
+background:#fff;
+
+border-radius:15px;
+
+overflow:hidden;
+
+box-shadow:0 10px 20px rgba(0,0,0,.1);
+
+transition:.3s;
+
+}
+
+.shop-card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.shop-card img{
+
+width:100%;
+
+height:340px;
+
+object-fit:cover;
+
+}
+
+.shop-info{
+
+padding:20px;
+
+}
+
+.shop-price{
+
+font-size:24px;
+
+color:gold;
+
+font-weight:bold;
+
+margin:10px 0;
+
+}
+
+.shop-category{
+
+color:#666;
+
+margin-bottom:15px;
+
+}
+
+.shop-buttons{
+
+display:flex;
+
+gap:10px;
+
+}
+
+.shop-buttons button{
+
+flex:1;
+
+padding:12px;
+
+background:black;
+
+color:white;
+
+border:none;
+
+cursor:pointer;
+
+border-radius:8px;
+
+}
+
+.shop-buttons button:hover{
+
+background:gold;
+
+color:black;
+
+}
