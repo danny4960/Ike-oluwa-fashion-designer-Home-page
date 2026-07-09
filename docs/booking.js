@@ -138,6 +138,57 @@ if (paymentType === "half") {
     ref: "IKE_" + Date.now(),
 
 callback: function(response) {
+    emailjs.send(
+"service_d4zdivp",
+"template_4m0kqii",
+{
+
+name:
+document.getElementById("name").value,
+
+email:
+document.getElementById("email").value,
+
+title:"NEW BOOKING",
+
+message:`
+
+Customer Name:
+${document.getElementById("name").value}
+
+Phone:
+${document.getElementById("phone").value}
+
+Address:
+${document.getElementById("address").value}
+
+Bust:
+${document.getElementById("bust").value}
+
+Waist:
+${document.getElementById("waist").value}
+
+Hip:
+${document.getElementById("hip").value}
+
+Length:
+${document.getElementById("length").value}
+
+Fabric:
+${document.getElementById("fabricType").value}
+
+Quantity:
+${document.getElementById("quantity").value}
+
+Payment:
+${document.getElementById("paymentType").value}
+
+Extra Notes:
+${document.getElementById("extraNotes").value}
+
+`
+
+});
 
     console.log("PAYSTACK RESPONSE:", response);
 

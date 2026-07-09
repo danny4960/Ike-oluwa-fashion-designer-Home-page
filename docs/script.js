@@ -157,16 +157,16 @@ function toggleMobileTheme(){
   menu.classList.toggle("show-theme");
   
 }
-async function sendContact() {
+function sendContact(){
 
 const name =
-document.getElementById("contactName").value;
+document.getElementById("contactName").value.trim();
 
 const email =
-document.getElementById("contactEmail").value;
+document.getElementById("contactEmail").value.trim();
 
 const message =
-document.getElementById("contactMessage").value;
+document.getElementById("contactMessage").value.trim();
 
 if(!name || !email || !message){
 
@@ -175,32 +175,39 @@ return;
 
 }
 
-try{
-
-const res = await fetch(
-"https://ike-elite-backend.onrender.com/api/contact",
+emailjs.send(
+"service_d4zdivp",
+"template_4m0kqii",
 {
-method:"POST",
-headers:{
-"Content-Type":"application/json"
-},
-body:JSON.stringify({
-name,
-email,
-message
-})
+
+name:name,
+
+email:email,
+
+title:"New Contact Message",
+
+message:message
+
 }
-);
 
-const data = await res.json();
+)
 
-showToast(data.message || "Message sent");
+.then(()=>{
 
-}catch(err){
+showToast("Message sent successfully!");
 
-console.error(err);
+document.getElementById("contactName").value="";
+document.getElementById("contactEmail").value="";
+document.getElementById("contactMessage").value="";
+
+})
+
+.catch((error)=>{
+
+console.log(error);
 
 showToast("Failed to send message");
 
-}
+});
+
 }

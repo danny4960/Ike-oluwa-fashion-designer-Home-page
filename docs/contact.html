@@ -355,7 +355,7 @@
         <a href="https://www.instagram.com/mhz_folashade"><i class="fab fa-instagram"></i> Instagram</a>
         <a href="https://www.tiktok.com/ikestitches"><i class="fab fa-tiktok"></i> Tiktok</a>
         <a href="https://web.facebook.com/Ikeelitecouture?_rdc=1&_rdr#"><i class="fab fa-facebook"></i> Facebook</a>
-        <a href="mailto:youremail@gmail.com"><i class="fas fa-envelope"></i>Email Us
+        <a href="mailto:adepojufolashadeapeke@gmail.com"><i class="fas fa-envelope"></i>Email Us
 </a>
 
         <div>
@@ -375,7 +375,51 @@ alt="Website QR">
     </div>
     </footer>
 <script src="script.js"></script>
-<div id="toastBox"></div>
+<script>
+async function sendContact(){
 
+const name = document.getElementById("contactName").value.trim();
+const email = document.getElementById("contactEmail").value.trim();
+const message = document.getElementById("contactMessage").value.trim();
+
+if(!name || !email || !message){
+showToast("Please fill in all fields.");
+return;
+}
+
+try{
+
+await emailjs.send(
+"service_d4zdivp",
+"template_4m0kqii",
+{
+name:name,
+email:email,
+message:message
+}
+);
+
+showToast("Message sent successfully!");
+
+document.getElementById("contactName").value="";
+document.getElementById("contactEmail").value="";
+document.getElementById("contactMessage").value="";
+
+}catch(error){
+
+console.log(error);
+
+showToast("Failed to send message.");
+
+}
+
+}
+</script>
+<div id="toastBox"></div>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+emailjs.init("aSrEBD2H1COYCbwhb");
+</script>                         
 </body>
 </html>
