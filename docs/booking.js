@@ -137,18 +137,16 @@ if (paymentType === "half") {
     currency: "NGN",
     ref: "IKE_" + Date.now(),
 
-callback: function(response) {
-    emailjs.send(
+callback: async function(response) {
+
+try{
+
+await emailjs.send(
 "service_d4zdivp",
 "template_4m0kqii",
 {
-
-name:
-document.getElementById("name").value,
-
-email:
-document.getElementById("email").value,
-
+name: document.getElementById("name").value,
+email: document.getElementById("email").value,
 title:"NEW BOOKING",
 
 message:`
@@ -186,9 +184,18 @@ ${document.getElementById("paymentType").value}
 Extra Notes:
 ${document.getElementById("extraNotes").value}
 
-`
+Paystack Reference:
+${response.reference}
 
-});
+`
+}
+);
+
+}catch(err){
+
+console.log(err);
+
+}
 
     console.log("PAYSTACK RESPONSE:", response);
 
