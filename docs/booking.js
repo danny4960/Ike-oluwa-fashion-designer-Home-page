@@ -91,6 +91,26 @@ function payWithPaystack() {
     showToast("Payment system not loaded. Refresh page.");
     return;
     }
+const customerMaterial =
+document.getElementById("customerMaterial").value;
+
+const deliveryMethod =
+document.getElementById("deliveryMethod").value;
+if(!customerMaterial){
+
+showToast("Please choose who will provide the fabric.");
+
+return;
+
+}
+
+if(!deliveryMethod){
+
+showToast("Please choose your delivery method.");
+
+return;
+
+}
 
 const email = document.getElementById("email")?.value;
 const quantity = parseInt(document.getElementById("quantity")?.value) || 1;
@@ -139,64 +159,6 @@ if (paymentType === "half") {
 
 callback: async function(response) {
 
-try{
-
-await emailjs.send(
-"service_d4zdivp",
-"template_4m0kqii",
-{
-name: document.getElementById("name").value,
-email: document.getElementById("email").value,
-title:"NEW BOOKING",
-
-message:`
-
-Customer Name:
-${document.getElementById("name").value}
-
-Phone:
-${document.getElementById("phone").value}
-
-Address:
-${document.getElementById("address").value}
-
-Bust:
-${document.getElementById("bust").value}
-
-Waist:
-${document.getElementById("waist").value}
-
-Hip:
-${document.getElementById("hip").value}
-
-Length:
-${document.getElementById("length").value}
-
-Fabric:
-${document.getElementById("fabricType").value}
-
-Quantity:
-${document.getElementById("quantity").value}
-
-Payment:
-${document.getElementById("paymentType").value}
-
-Extra Notes:
-${document.getElementById("extraNotes").value}
-
-Paystack Reference:
-${response.reference}
-
-`
-}
-);
-
-}catch(err){
-
-console.log(err);
-
-}
-
     console.log("PAYSTACK RESPONSE:", response);
 
     const reference = response.reference;
@@ -213,15 +175,79 @@ console.log(err);
 
         if (data.success) {
 
-            // NOW save order
-            saveOrder(reference).then(() => {
+    saveOrder(reference).then(async () => {
 
-                alert("Payment Successful!");
-                window.location.href = "success.html";
+        try{
 
-            });
+            await emailjs.send(
+                "service_d4zdivp",
+                "template_evlpdnj",
+                {
 
-        } else {
+title:"🧵 NEW BOOKING",
+
+name:
+document.getElementById("name").value,
+
+email:
+document.getElementById("email").value,
+
+phone:
+document.getElementById("phone").value,
+
+address:
+document.getElementById("address").value,
+
+bust:
+document.getElementById("bust").value,
+
+waist:
+document.getElementById("waist").value,
+
+hip:
+document.getElementById("hip").value,
+
+length:
+document.getElementById("length").value,
+
+fabric:
+document.getElementById("fabricType").value,
+
+quantity:
+document.getElementById("quantity").value,
+
+payment:
+document.getElementById("paymentType").value,
+
+material:
+
+customerMaterial === "customer"
+
+? "Customer will provide material"
+
+: "Ike Elite Couture should provide material",
+
+delivery:
+deliveryMethod,
+
+notes:
+document.getElementById("extraNotes").value,
+
+reference:
+response.reference
+
+}
+            );
+
+        }catch(err){
+            console.log("Email failed:", err);
+        }
+
+        alert("Payment Successful!");
+        window.location.href = "success.html";
+
+    });
+    } else {
             alert("Payment verification failed");
         }
     })
@@ -309,8 +335,6 @@ function closeSuccessModal() {
 }
 async function saveOrder(reference) {
 
-    const token = localStorage.getItem("token");
-
     const styleKey = localStorage.getItem("styleKey");
     const style = allStylesSafe.find(s => s.id === styleKey);
 
@@ -318,7 +342,14 @@ async function saveOrder(reference) {
 
     const color = document.getElementById("colorInput")?.value;
     const fabric = document.getElementById("fabricType")?.value;
+    const customerMaterial =
+    document.getElementById("customerMaterial").value;
 
+    const materialDelivery =
+    document.getElementById("materialDelivery").value;
+
+    const deliveryMethod =
+    document.getElementById("deliveryMethod").value;
     const bust = document.getElementById("bust")?.value;
     const waist = document.getElementById("waist")?.value;
     const hip = document.getElementById("hip")?.value;
@@ -334,6 +365,9 @@ async function saveOrder(reference) {
             style: style?.name || "Unknown",
             color,
             fabric,
+            customerMaterial,
+            materialDelivery,
+            deliveryMethod,
             qty: quantity,
             measurements: {
                 bust,
